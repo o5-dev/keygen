@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyform</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+  <header>
+    <strong>Keyform</strong>
+    <nav id="steps"></nav>
+    <div class="tools">
+      <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="open">Open</button>
+      <button id="save">Save</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <main>
+    <section id="stage">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="preview" hidden></div>
+      <div id="viewbar">
+        <div class="seg" id="zoom"></div>
+        <button id="mirror">Flip</button>
+        <button id="center">Center</button>
+        <button id="lock" title="Ignore touches and clicks while the real key lies on the screen">Lock</button>
+      </div>
+      <p id="hint"></p>
+    </section>
+    <aside id="panel"></aside>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

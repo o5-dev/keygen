@@ -1,0 +1,65 @@
+:root {
+  --bg: #f6f7f9; --card: #fff; --line: #e3e6eb; --text: #1c2230; --muted: #6b7385;
+  --accent: #2563eb; --accent-soft: #e8effd; --warn: #92500a; --warn-bg: #fff4e0;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 16px; padding: 8px 16px; background: var(--card); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+nav { display: flex; gap: 2px; margin: 0 auto; flex-wrap: wrap; }
+nav button { border-color: transparent; background: none; color: var(--muted); }
+nav button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.tools { display: flex; gap: 6px; }
+button, select, input[type=number] { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+button { cursor: pointer; }
+button:hover { border-color: #c3c9d4; }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; padding: 10px; }
+button.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+main { flex: 1; display: flex; min-height: 0; }
+#stage { position: relative; flex: 1; min-width: 0; background: var(--card); overflow: hidden; }
+#canvas, #preview { position: absolute; inset: 0; width: 100%; height: 100%; }
+#canvas { touch-action: none; user-select: none; cursor: grab; }
+#stage.locked #canvas { pointer-events: none; }
+#stage.locked :is(.handle, .axis) { display: none; }
+#viewbar { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+.seg { display: flex; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 8px 0 0 8px; margin: 0; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+#hint { position: absolute; top: 10px; left: 16px; margin: 0; color: var(--muted); pointer-events: none; }
+aside { width: 290px; overflow-y: auto; border-left: 1px solid var(--line); background: var(--bg); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.group { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+.group h3 { margin: 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.row input[type=number] { width: 86px; padding: 4px 8px; text-align: right; }
+.row select { padding: 4px 8px; max-width: 170px; }
+.row input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.btns button { flex: 1; padding: 5px 8px; white-space: nowrap; }
+.warn { background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 8px 10px; }
+.info { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+svg .part { fill: #2563eb14; stroke: var(--accent); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+svg .ghost { fill: none; stroke: #9aa3b5; stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+svg .cut { fill: #fff; stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+svg .axis { stroke: #c9ced9; stroke-width: 1; stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+svg .groove { fill: #fff; stroke: var(--accent); stroke-width: 1.25; vector-effect: non-scaling-stroke; cursor: move; }
+svg .dimple { fill: #2563eb30; stroke: var(--accent); stroke-width: 1.25; vector-effect: non-scaling-stroke; cursor: move; }
+svg .dimple.other { stroke-dasharray: 3 3; fill: none; }
+svg .sel { stroke: #e0730b; }
+svg .handle { fill: #fff; stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; pointer-events: none; }
+svg .handle.sel { fill: #e0730b; stroke: #e0730b; }
+svg .hit { fill: transparent; cursor: pointer; }
+svg text { fill: var(--muted); font: 12px system-ui, sans-serif; pointer-events: none; }
+
+@media (max-width: 760px) {
+  main { flex-direction: column; }
+  #stage { min-height: 52%; }
+  aside { width: auto; flex: 1; border-left: 0; border-top: 1px solid var(--line); }
+  nav { order: 3; width: 100%; }
+  .tools { margin-left: auto; }
+}
